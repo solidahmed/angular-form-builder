@@ -1,0 +1,499 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light theme - High contrast and accessibility focused */
+    --background: 0 0% 100%;
+    --foreground: 224 71.4% 4.1%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 224 71.4% 4.1%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 71.4% 4.1%;
+
+    --primary: 208 100% 47%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 220 14.3% 95.9%;
+    --secondary-foreground: 220.9 39.3% 11%;
+
+    --muted: 220 14.3% 95.9%;
+    --muted-foreground: 220 8.9% 46.1%;
+
+    --accent: 220 14.3% 95.9%;
+    --accent-foreground: 220.9 39.3% 11%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 208 100% 47%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 208 100% 47%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans transition-colors duration-300;
+    font-family: 'Inter', 'DM Sans', system-ui, -apple-system, sans-serif;
+    /* Improve mobile performance */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Prevent horizontal scroll on mobile */
+    overflow-x: hidden;
+  }
+
+  /* Modern glassmorphism effects */
+  .glass {
+    @apply backdrop-blur-xl bg-white/90 border border-gray-200/50;
+  }
+
+  /* Modern responsive card styling with better contrast */
+  .modern-card {
+    @apply bg-white rounded-md sm:rounded-lg lg:rounded-2xl border border-gray-200 
+           shadow-sm hover:shadow-md transition-all duration-300;
+  }
+
+  /* Responsive gradient backgrounds */
+  .gradient-primary {
+    background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 50%, #0369a1 100%);
+  }
+
+  .gradient-secondary {
+    background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+  }
+
+  /* Responsive button styles with better accessibility */
+  .btn-modern {
+    @apply px-2 py-1 sm:px-3 sm:py-2 lg:px-4 lg:py-2 rounded-md sm:rounded-lg 
+           font-medium transition-all duration-200 text-xs sm:text-sm lg:text-base
+           transform hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 
+           focus:ring-primary focus:ring-offset-2;
+  }
+
+  /* Responsive KPI card styling */
+  .kpi-card {
+    @apply modern-card p-2 sm:p-3 lg:p-4 relative overflow-hidden;
+  }
+
+  .kpi-card::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-br from-blue-50/50 to-transparent pointer-events-none;
+  }
+
+  /* Enhanced animations for modern feel - Reduced motion on mobile */
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.2s ease-out forwards;
+  }
+
+  .animate-bounce-in {
+    animation: bounceIn 0.4s ease-out forwards;
+  }
+
+  .animate-slide-in-right {
+    animation: slideInRight 0.3s ease-out forwards;
+  }
+
+  .animate-slide-in-left {
+    animation: slideInLeft 0.3s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes bounceIn {
+    0% {
+      opacity: 0;
+      transform: scale3d(0.9, 0.9, 0.9);
+    }
+    50% {
+      opacity: 1;
+      transform: scale3d(1.02, 1.02, 1.02);
+    }
+    100% {
+      opacity: 1;
+      transform: scale3d(1, 1, 1);
+    }
+  }
+
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(15px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slideInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-15px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  /* Responsive hover effects - Reduced on mobile */
+  .hover-lift {
+    @apply transition-all duration-300 sm:hover:-translate-y-1 sm:hover:shadow-lg 
+           sm:hover:shadow-gray-500/25;
+  }
+
+  .hover-glow {
+    @apply transition-all duration-300 sm:hover:shadow-lg sm:hover:shadow-blue-500/25;
+  }
+
+  .hover-scale {
+    @apply transition-transform duration-200 sm:hover:scale-105;
+  }
+
+  /* Enhanced mobile-first responsive design */
+  .responsive-text {
+    @apply text-xs sm:text-sm lg:text-base text-gray-700 leading-relaxed;
+  }
+
+  .responsive-heading {
+    @apply text-sm sm:text-base lg:text-lg xl:text-xl text-gray-900 font-semibold leading-tight;
+  }
+
+  .responsive-subheading {
+    @apply text-xs sm:text-sm lg:text-base text-gray-600 font-medium leading-snug;
+  }
+
+  /* Improved scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 3px;
+    height: 3px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-gray-100 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 rounded-full hover:bg-gray-400;
+  }
+
+  /* Mobile-optimized grid layouts */
+  .grid-responsive {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2 sm:gap-3 lg:gap-4;
+  }
+
+  .grid-responsive-2 {
+    @apply grid grid-cols-1 md:grid-cols-2 gap-2 sm:gap-3 lg:gap-4;
+  }
+
+  /* Chart container responsive styling */
+  .chart-container {
+    @apply w-full h-32 sm:h-40 lg:h-48 xl:h-64;
+  }
+
+  /* Enhanced form elements */
+  .form-input {
+    @apply bg-white border-gray-300 text-gray-900 placeholder-gray-500
+           focus:border-primary focus:ring-primary/20 text-xs sm:text-sm lg:text-base
+           h-8 sm:h-9 lg:h-10 px-2 sm:px-3 rounded-md;
+  }
+
+  /* Better contrast for interactive elements */
+  .interactive-element {
+    @apply text-gray-700 hover:text-gray-900 border-gray-300 hover:border-gray-400
+           transition-colors duration-200 min-h-[36px] sm:min-h-[40px] lg:min-h-[44px] 
+           flex items-center;
+  }
+
+  /* Mobile-specific utilities */
+  .mobile-hidden {
+    @apply hidden sm:block;
+  }
+
+  .mobile-only {
+    @apply block sm:hidden;
+  }
+
+  /* Responsive padding and margins */
+  .responsive-padding {
+    @apply p-2 sm:p-3 lg:p-4;
+  }
+
+  .responsive-margin {
+    @apply m-1 sm:m-2 lg:m-3;
+  }
+
+  /* Text truncation for mobile */
+  .text-truncate-mobile {
+    @apply truncate sm:whitespace-normal;
+  }
+
+  /* Mobile-friendly button sizing */
+  .btn-mobile {
+    @apply h-8 px-2 text-xs sm:h-9 sm:px-3 sm:text-sm lg:h-10 lg:px-4 lg:text-base;
+  }
+
+  /* Enhanced focus states for accessibility */
+  .focus-enhanced {
+    @apply focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 
+           focus:border-blue-500;
+  }
+
+  /* Text size utilities for mobile */
+  .text-mobile-xs {
+    @apply text-xs sm:text-sm;
+  }
+
+  .text-mobile-sm {
+    @apply text-sm sm:text-base;
+  }
+
+  .text-mobile-base {
+    @apply text-sm sm:text-base lg:text-lg;
+  }
+
+  .text-mobile-lg {
+    @apply text-base sm:text-lg lg:text-xl;
+  }
+
+  /* Line clamp utilities */
+  .line-clamp-1 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+  }
+
+  .line-clamp-2 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .line-clamp-3 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+
+  /* Card content spacing fix for mobile */
+  .card-mobile-content {
+    @apply p-2 sm:p-3 lg:p-4 space-y-1 sm:space-y-2 lg:space-y-3;
+  }
+
+  /* Badge responsive sizing */
+  .badge-mobile {
+    @apply text-xs px-1 py-0 sm:px-2 sm:py-1 leading-tight;
+  }
+
+  /* Progress bar mobile sizing */
+  .progress-mobile {
+    @apply h-1 sm:h-2 lg:h-3;
+  }
+}
+
+/* Media queries for enhanced mobile responsiveness */
+@media (max-width: 640px) {
+  .modern-card {
+    @apply rounded-md shadow-sm;
+  }
+  
+  .btn-modern {
+    @apply text-xs px-2 py-1;
+  }
+
+  .responsive-text {
+    @apply text-xs leading-tight;
+  }
+
+  .responsive-heading {
+    @apply text-sm leading-tight;
+  }
+
+  /* Ensure minimum touch targets */
+  button, .btn-mobile, .interactive-element {
+    @apply min-h-[36px] min-w-[36px];
+  }
+
+  /* Compact spacing for very small screens */
+  .space-y-4 > * + * {
+    @apply mt-2;
+  }
+
+  .space-y-3 > * + * {
+    @apply mt-1;
+  }
+
+  .gap-4 {
+    @apply gap-2;
+  }
+
+  .gap-3 {
+    @apply gap-1;
+  }
+}
+
+@media (max-width: 480px) {
+  .kpi-card {
+    @apply p-2;
+  }
+  
+  .chart-container {
+    @apply h-28;
+  }
+
+  .responsive-text {
+    @apply text-xs leading-tight;
+  }
+
+  .responsive-heading {
+    @apply text-sm leading-tight;
+  }
+
+  /* Reduce padding on very small screens */
+  .responsive-padding {
+    @apply p-1;
+  }
+
+  /* Make badges even smaller */
+  .badge-mobile {
+    @apply text-xs px-1 py-0;
+  }
+}
+
+@media (max-width: 375px) {
+  /* Extra small screens */
+  .responsive-text {
+    @apply text-xs;
+  }
+
+  .responsive-heading {
+    @apply text-xs;
+  }
+
+  /* Ultra compact spacing */
+  .space-y-3 > * + * {
+    @apply mt-1;
+  }
+
+  .gap-3 {
+    @apply gap-1;
+  }
+
+  .gap-2 {
+    @apply gap-1;
+  }
+
+  /* Ensure readability on very small screens */
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-sm;
+  }
+
+  p, span, div {
+    @apply text-xs;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --border: 0 0% 60%;
+    --input: 0 0% 60%;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Touch-friendly sizing */
+@media (pointer: coarse) {
+  .btn-modern, .interactive-element {
+    @apply min-h-[44px] min-w-[44px];
+  }
+  
+  /* Larger touch targets for mobile */
+  button, input, select, textarea {
+    @apply min-h-[44px];
+  }
+}
+
+/* Improve mobile scroll behavior */
+@media (max-width: 768px) {
+  body {
+    /* Prevent horizontal scroll */
+    overflow-x: hidden;
+  }
+  
+  /* Smooth scrolling for mobile */
+  * {
+    -webkit-overflow-scrolling: touch;
+  }
+}
