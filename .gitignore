@@ -22,3 +22,13 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# .NET build artifacts
+Backend/FormBuilder.Api/bin/
+Backend/FormBuilder.Api/obj/
+Backend/FormBuilder.Api/*.db
+Backend/FormBuilder.Api/*.db-shm
+Backend/FormBuilder.Api/*.db-wal
+
+# .NET user secrets / local config
+Backend/FormBuilder.Api/appsettings.Local.json

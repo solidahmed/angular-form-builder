@@ -1,195 +1,75 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Observable, of } from 'rxjs';
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { Observable } from 'rxjs';
 import { Form, FormField, FormTemplate } from '../models/form.model';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class FormService {
-  private apiUrl = '/api/forms'; // Would be a real API endpoint in production
+  private readonly apiUrl = `${environment.apiUrl}/forms`;
 
   constructor(private http: HttpClient) {}
 
+  // ── Forms ───────────────────────────────────────────────────────
+
   getForms(): Observable<Form[]> {
-    // In a real app, this would be an HTTP request
-    return of([
-      {
-        id: '1',
-        title: 'Vendor Risk Assessment',
-        description: 'Evaluate vendor security and compliance posture',
-        fields: [],
-        settings: {
-          allowMultipleSubmissions: false,
-          requireLogin: true,
-          showProgressBar: true,
-          theme: 'light'
-        },
-        createdAt: new Date(),
-        updatedAt: new Date(),
-        status: 'published',
-        submissions: 24,
-        analytics: {
-          views: 56,
-          submissions: 24,
-          completionRate: 75,
-          emailsSent: 40,
-          emailsCompleted: 30,
-          averageCompletionTime: 15,
-          dropoffRate: 25
-        }
-      },
-      {
-        id: '2',
-        title: 'Employee Onboarding',
-        description: 'New employee information collection',
-        fields: [],
-        settings: {
-          allowMultipleSubmissions: false,
-          requireLogin: false,
-          showProgressBar: true,
-          theme: 'light'
-        },
-        createdAt: new Date(),
-        updatedAt: new Date(),
-        status: 'draft',
-        submissions: 0,
-        analytics: {
-          views: 0,
-          submissions: 0,
-          completionRate: 0,
-          emailsSent: 0,
-          emailsCompleted: 0,
-          averageCompletionTime: 0,
-          dropoffRate: 0
-        }
-      }
-    ]);
+    return this.http.get<Form[]>(this.apiUrl);
   }
 
   getForm(id: string): Observable<Form> {
-    // In a real app, this would be an HTTP request
-    return of({
-      id,
-      title: 'Vendor Risk Assessment',
-      description: 'Evaluate vendor security and compliance posture',
-      fields: [
-        {
-          id: '1',
-          type: 'text',
-          label: 'Company Name',
-          required: true,
-          placeholder: 'Enter company name'
-        },
-        {
-          id: '2',
-          type: 'email',
-          label: 'Contact Email',
-          required: true,
-          placeholder: 'Enter contact email'
-        },
-        {
-          id: '3',
-          type: 'select',
-          label: 'Industry',
-          required: true,
-          options: ['Technology', 'Finance', 'Healthcare', 'Retail', 'Other']
-        }
-      ],
-      settings: {
-        allowMultipleSubmissions: false,
-        requireLogin: true,
-        showProgressBar: true,
-        theme: 'light',
-        scoring: {
-          enabled: true,
-          maxTotalPoints: 100,
-          showScoreToUser: false,
-          passingScore: 70,
-          riskThresholds: {
-            low: 80,
-            medium: 60,
-            high: 40
-          }
-        }
-      },
-      createdAt: new Date(),
-      updatedAt: new Date(),
-      status: 'published',
-      submissions: 24,
-      analytics: {
-        views: 56,
-        submissions: 24,
-        completionRate: 75,
-        emailsSent: 40,
-        emailsCompleted: 30,
-        averageCompletionTime: 15,
-        dropoffRate: 25
-      }
-    });
+    return this.http.get<Form>(`${this.apiUrl}/${id}`);
   }
 
-  saveForm(form: Form): Observable<Form> {
-    // In a real app, this would be an HTTP request
-    return of({
-      ...form,
-      updatedAt: new Date()
-    });
+  saveForm(form: Partial<Form> & { id?: string }): Observable<Form> {
+    if (form.id) {
+      return this.http.put<Form>(`${this.apiUrl}/${form.id}`, form);
+    }
+    return this.http.post<Form>(this.apiUrl, form);
   }
 
   publishForm(form: Form): Observable<Form> {
-    // In a real app, this would be an HTTP request
-    return of({
-      ...form,
-      status: 'published',
-      updatedAt: new Date()
-    });
+    return this.http.post<Form>(`${this.apiUrl}/${form.id}/publish`, {});
   }
 
   moveToDraft(form: Form): Observable<Form> {
-    // In a real app, this would be an HTTP request
-    return of({
-      ...form,
-      status: 'draft',
-      updatedAt: new Date()
-    });
+    return this.http.post<Form>(`${this.apiUrl}/${form.id}/draft`, {});
   }
 
   deleteForm(id: string): Observable<void> {
-    // In a real app, this would be an HTTP request
-    return of(undefined);
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
 
+  // ── Fields ──────────────────────────────────────────────────────
+
+  getFields(formId: string): Observable<FormField[]> {
+    return this.http.get<FormField[]>(`${this.apiUrl}/${formId}/fields`);
+  }
+
+  addField(formId: string, field: Partial<FormField>): Observable<FormField> {
+    return this.http.post<FormField>(`${this.apiUrl}/${formId}/fields`, field);
+  }
+
+  updateField(formId: string, fieldId: string, updates: Partial<FormField>): Observable<FormField> {
+    return this.http.put<FormField>(`${this.apiUrl}/${formId}/fields/${fieldId}`, updates);
+  }
+
+  deleteField(formId: string, fieldId: string): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${formId}/fields/${fieldId}`);
+  }
+
+  reorderFields(formId: string, orderedFieldIds: string[]): Observable<void> {
+    return this.http.put<void>(`${this.apiUrl}/${formId}/fields/reorder`, orderedFieldIds);
+  }
+
+  // ── Templates ───────────────────────────────────────────────────
+
   getTemplates(): Observable<FormTemplate[]> {
-    // In a real app, this would be an HTTP request
-    return of([
-      {
-        id: '1',
-        name: 'Vendor Risk Assessment',
-        description: 'Comprehensive vendor security and compliance evaluation',
-        category: 'vendor-risk',
-        sector: 'all',
-        targetAudience: ['vendor'],
-        fields: []
-      },
-      {
-        id: '2',
-        name: 'Employee Onboarding',
-        description: 'New employee information collection',
-        category: 'hr',
-        sector: 'all',
-        targetAudience: ['internal'],
-        fields: []
-      },
-      {
-        id: '3',
-        name: 'Customer Feedback',
-        description: 'Collect customer feedback on products and services',
-        category: 'feedback',
-        sector: 'all',
-        targetAudience: ['external'],
-        fields: []
-      }
-    ]);
+    return this.http.get<FormTemplate[]>(`${this.apiUrl}/templates`);
+  }
+
+  getTemplate(id: string): Observable<FormTemplate> {
+    return this.http.get<FormTemplate>(`${this.apiUrl}/templates/${id}`);
   }
 }
